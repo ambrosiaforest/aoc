@@ -19,7 +19,7 @@ fn main() {
 
                 let side = k - j;
 
-                if hash(&meow, i + k - j, j) && hash(&meow, i + k - j, k) {
+                if hash(&meow, i + side, j) && hash(&meow, i + side, k) {
                     count += 1;
                 }
 
