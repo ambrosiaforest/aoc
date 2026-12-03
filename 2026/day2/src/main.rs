@@ -1,24 +1,23 @@
-use std::io;
-
 fn parse_char(c: char) -> usize {
     "roygbv".find(c).unwrap()
 }
 
 fn main() {
-    let mut buf = String::new();
-    let _ = io::stdin().read_line(&mut buf);
+    let input = include_str!("../input.txt");
 
     let mut distance = 0;
     let mut prev = 0;
     let mut meow = [0usize; 6];
 
-    for c in buf.trim().chars() {
+    for c in input.trim().chars() {
         let cur = parse_char(c);
         meow[cur] += 1;
         let step = (cur + 6 - prev) % 6;
         distance += if step == 0 { 6 } else { step };
         prev = cur;
     }
+
+    println!("distance: {distance}");
 
     let mut prev2 = 0;
     let mut distance2 = 0;
@@ -32,7 +31,6 @@ fn main() {
 
     }
 
-    println!("distance: {distance}");
 
     println!("longest: {distance2}")
 
